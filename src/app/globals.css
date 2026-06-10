@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =============================================
+   Tailwind v4: Class-based dark mode
+   Applies `dark:` when .dark is on any ancestor
+   ============================================= */
+@variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =============================================
+   Semantic CSS Variables
+   ============================================= */
+:root {
+  /* Light mode */
+  --vf-bg: #f8fafc;
+  --vf-surface: #ffffff;
+  --vf-border: rgba(15, 23, 42, 0.08);
+  --vf-text: #0f172a;
+  --vf-text-muted: rgba(15, 23, 42, 0.5);
+  --vf-text-subtle: rgba(15, 23, 42, 0.25);
+}
+
+.dark {
+  /* Dark mode */
+  --vf-bg: #0a0a0a;
+  --vf-surface: rgba(255, 255, 255, 0.03);
+  --vf-border: rgba(255, 255, 255, 0.08);
+  --vf-text: #f1f5f9;
+  --vf-text-muted: rgba(241, 245, 249, 0.5);
+  --vf-text-subtle: rgba(241, 245, 249, 0.25);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--vf-bg);
+  color: var(--vf-text);
+  font-family: var(--font-inter, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.2s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.35);
+}
+
+/* Shake animation for form validation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+  90% { transform: translateX(2px); }
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
 }
